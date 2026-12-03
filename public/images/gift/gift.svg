@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title">
+  <title id="title">Gift placeholder</title>
+  <rect width="320" height="320" fill="#f4f4f2"/>
+  <path d="M66 137h188v125H66z" fill="#16213a"/>
+  <path d="M54 102h212v45H54z" fill="#c6a15b"/>
+  <path d="M145 102h30v160h-30z" fill="#c6a15b"/>
+  <path d="M160 102c-42-5-69-27-53-48 18-22 49 6 53 48Zm0 0c42-5 69-27 53-48-18-22-49 6-53 48Z" fill="none" stroke="#16213a" stroke-width="12" stroke-linejoin="round"/>
+</svg>

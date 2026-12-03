@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title">
+  <title id="title">Gift box</title>
+  <rect x="28" y="67" width="104" height="70" rx="3" fill="#16213a"/>
+  <rect x="22" y="51" width="116" height="24" rx="3" fill="#c6a15b"/>
+  <path d="M73 51h14v86H73z" fill="#c6a15b"/>
+  <path d="M80 51C55 48 42 36 51 24c10-13 25 4 29 27Zm0 0c25-3 38-15 29-27-10-13-25 4-29 27Z" fill="none" stroke="#16213a" stroke-width="7" stroke-linejoin="round"/>
+</svg>

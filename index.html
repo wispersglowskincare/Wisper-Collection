@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wisper Collections</title>
+  <meta name="description" content="Wisper Collections: glasses and wristwatches.">
+
+  <!-- Favicon / Logo -->
+  <link rel="icon" type="image/png" href="public/logo.png">
+  <link rel="apple-touch-icon" href="public/logo.png">
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Wisper Collections">
+  <meta property="og:description" content="Wisper Collections: glasses and wristwatches.">
+  <meta property="og:image" content="public/preview.png">
+  <meta property="og:image:alt" content="Wisper Collections preview">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Wisper Collections">
+  <meta name="twitter:description" content="Wisper Collections: glasses and wristwatches.">
+  <meta name="twitter:image" content="public/preview.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Jost:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="wordmark" href="#/" aria-label="Wisper Collections, home">
+        <span class="wordmark-main">WISPER</span>
+        <span class="wordmark-sub">Collections</span>
+      </a>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Main">
+        <a href="#/" data-route="home">Home</a>
+        <a href="#/glass" data-route="glass">Glass</a>
+        <a href="#/watches" data-route="watches">Wristwatch</a>
+        <a href="#/about" data-route="about">About</a>
+        <a href="#/contact" data-route="contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="searchBtn" aria-label="Search" aria-expanded="false" aria-controls="searchPanel">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4">
+            <circle cx="11" cy="11" r="6.5" />
+            <path d="M16 16l5 5" />
+          </svg>
+        </button>
+        <button class="icon-btn" id="cartBtn" aria-label="Open shopping bag" aria-controls="cartDrawer">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M5 8h14l-1 12H6L5 8z" />
+            <path d="M9 8V6.5a3 3 0 016 0V8" />
+          </svg>
+          <span class="cart-count" id="cartCount" hidden>0</span>
+        </button>
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"
+          aria-controls="primaryNav">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M4 8h16M4 16h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="search-panel" id="searchPanel" hidden>
+      <div class="search-inner">
+        <form id="searchForm" role="search">
+          <label class="sr" for="searchInput">Search products</label>
+          <input id="searchInput" type="search" placeholder="Search glasses and watches" autocomplete="off">
+        </form>
+        <div class="search-results" id="searchResults" aria-live="polite"></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="wordmark" href="#/"><span class="wordmark-main">WISPER</span><span
+            class="wordmark-sub">Collections</span></a>
+        <p>Glasses and wristwatches.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="#/glass">Glass</a>
+        <a href="#/watches">Wristwatch</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#/about">About</a>
+        <a href="#/contact">Contact</a>
+      </div>
+      <div class="footer-col" id="footerContact"></div>
+    </div>
+    <div class="footer-base">
+      <span id="year"></span>
+      <span>Sample content shown until final products and prices are added.</span>
+    </div>
+  </footer>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="cartDrawer" aria-label="Shopping bag" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Shopping bag</h2>
+      <button class="icon-btn" id="cartClose" aria-label="Close shopping bag">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="cartBody"></div>
+    <div class="drawer-foot" id="cartFoot"></div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/products-glass.js"></script>
+  <script src="js/products-watches.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
