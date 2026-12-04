@@ -22,8 +22,9 @@ EDITING PRODUCTS, PRICES, CONTACT DETAILS
   Current defaults use about 20% off; update both values to your real prices.
   For a glass gift, set gift: true and giftImage to the gift's project-relative image path.
   In a watch product, set gender to "male", "female", "couples", or "all".
-  The watch page starts with all watches shown; gender buttons show only exact gender matches.
-  Products tagged "all" appear in All only, not in Male, Female, or Couples filters.
+  The home page shows all watches together, alternating Female, Male, Couples, then All products
+  so available genders stay interleaved. Gender buttons filter to Male, Female, or Couples.
+  Products tagged "all" remain in the unfiltered view and are not shown by gender-specific buttons.
   Couples products can optionally include a couplesRatio string such as "2/5"; it is displayed as entered.
   Set gift to true and giftImage to a project-relative image path to show a gift badge and reveal slider.
   Set gift to false if the product has no gift. Existing watch-01 through watch-05 use matching gift images.
@@ -32,6 +33,8 @@ EDITING PRODUCTS, PRICES, CONTACT DETAILS
   Copy a product block in its category file to add another product.
 
 HOW THINGS WORK
+  - All watch and glass products are listed on the home page. The Glass and Wristwatch navigation links
+    scroll to their home page collections; old #/glass and #/watches links still work.
   - Cart is saved in the browser (localStorage).
   - Checkout opens WhatsApp with the order items, quantities, total, and customer details prefilled.
     If a cart product includes a gift, the message notes one gift per order. The customer must send

@@ -1,7 +1,7 @@
 /* ==========================================================
    WISPER COLLECTIONS - APP
    Hash-routed single page site. No build step, no dependencies.
-   Routes: #/  #/glass  #/watches  #/product/<id>  #/search/<q>
+   Routes: #/  #/home/glasses  #/home/watches  #/product/<id>  #/search/<q>
            #/about  #/contact  #/checkout  #/order-placed
    ========================================================== */
 (function () {
@@ -18,7 +18,7 @@
   const linePriceMarkup = (p, qty, className) => `<span class="${className} price-pair"><del>${money(p.beforePrice * qty)}</del><strong>${money(currentPrice(p) * qty)}</strong></span>`;
   const byId = (id) => PRODUCTS.find((p) => p.id === id);
   const catLabel = (c) => (c === "glass" ? "Glass" : "Wristwatch");
-  const catRoute = (c) => (c === "glass" ? "#/glass" : "#/watches");
+  const catRoute = (c) => (c === "glass" ? "#/home/glasses" : "#/home/watches");
   const isDark = (p) => p.category === "watch";
   const img = (src, alt, extra = "") => `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" ${extra}>`;
   const genderLabel = (p) => {
@@ -67,8 +67,8 @@
     const body = $("#cartBody"), foot = $("#cartFoot");
     if (!cart.length) {
       body.innerHTML = `<div class="cart-empty"><p>Your bag is empty.</p>
-        <a class="btn btn-ghost" href="#/glass" data-close-cart>Shop glass</a>
-        <a class="btn btn-ghost" href="#/watches" data-close-cart>Shop wristwatches</a></div>`;
+        <a class="btn btn-ghost" href="#/home/glasses" data-close-cart>Shop glass</a>
+        <a class="btn btn-ghost" href="#/home/watches" data-close-cart>Shop wristwatches</a></div>`;
       foot.innerHTML = "";
       return;
     }
@@ -209,14 +209,23 @@
 
   /* ---------- views ---------- */
   function viewHome() {
-    const glasses = PRODUCTS.filter((p) => p.category === "glass").slice(0, 3);
-    const watches = PRODUCTS.filter((p) => p.category === "watch").slice(0, 3);
+    const watchProducts = PRODUCTS.filter((p) => p.category === "watch");
+    const watchGroups = ["female", "male", "couples", "all"].map((gender) =>
+      watchProducts.filter((p) => (p.gender || "all") === gender)
+    );
+    const watches = [];
+    for (let round = 0; watchGroups.some((group) => round < group.length); round += 1) {
+      watchGroups.forEach((group) => {
+        if (group[round]) watches.push(group[round]);
+      });
+    }
+    const glasses = PRODUCTS.filter((p) => p.category === "glass");
     return `
     <section class="hero-watch" aria-label="Wisper Watches">
       <div class="hw-copy">
         <h1>Wisper Watches</h1>
         <p>More than time.</p>
-        <a class="btn" href="#/watches">Explore Watches</a>
+        <a class="btn" href="#/home/watches">Explore Watches</a>
       </div>
       <div class="hw-img"><img src="${IMAGES.heroWatch}" alt="A man wearing a Wisper wristwatch" fetchpriority="high"></div>
     </section>
@@ -226,73 +235,29 @@
       <div class="hero-copy">
         <h1>Wisper Glass</h1>
         <p>See the world in style.</p>
-        <a class="btn btn-light" href="#/glass">Explore Glasses</a>
+        <a class="btn btn-light" href="#/home/glasses">Explore Glasses</a>
       </div>
     </section>
 
-    <section class="plinth-section" aria-labelledby="plinthTitle">
+    <section class="home-watch-section" id="watches" aria-labelledby="watchesTitle">
       <div class="wrap">
-        <div class="plinth-head">
-          <div><h2 id="plinthTitle">From the watch collection</h2><p>Explore the collection and open any watch to see its details.</p></div>
-          <a class="link" href="#/watches">View all watches</a>
+        <div class="home-section-head"><h2 id="watchesTitle">Shop wristwatches</h2><p>Find a watch for yourself or someone special.</p></div>
+        <div class="gender-filters" role="group" aria-label="Filter watches by gender">
+          <button type="button" data-home-gender="all" aria-pressed="true">All</button>
+          <button type="button" data-home-gender="male" aria-pressed="false">Male</button>
+          <button type="button" data-home-gender="female" aria-pressed="false">Female</button>
+          <button type="button" data-home-gender="couples" aria-pressed="false">Couples</button>
         </div>
-        <div class="plinths">
-          ${watches.map((p) => `<article class="plinth">
-            ${productMedia(p, "stage")}
-            <div class="info"><div><h3>${esc(p.name)}</h3><p class="short">${esc(p.short)}</p></div>${priceMarkup(p, "price")}</div>
-            <p class="card-gender">${genderLabel(p)}</p>
-            <div class="actions"><a class="btn btn-ghost btn-sm" href="#/product/${p.id}">View product</a><button class="btn btn-sm" type="button" data-add="${p.id}">Add to cart</button></div>
-          </article>`).join("")}
-        </div>
+        <div class="grid home-product-grid" id="watchGrid">${watches.map(card).join("")}</div>
       </div>
     </section>
 
-    <section class="case-section" aria-labelledby="caseTitle">
+    <section class="home-glass-section" id="glasses" aria-labelledby="glassesTitle">
       <div class="wrap">
-        <div class="case-head">
-          <div><h2 id="caseTitle">From the glass collection</h2><p>Frames in the display case. Open any frame for its details.</p></div>
-          <a class="link" href="#/glass">View all glasses</a>
-        </div>
-        <div class="case"><div class="case-inner">
-          ${glasses.map((p) => `<article class="case-slot">
-            ${productMedia(p, "ph")}
-            <div><h3><a href="#/product/${p.id}">${esc(p.name)}</a></h3><div class="meta">${priceMarkup(p, "price")}</div></div></article>`).join("")}
-        </div></div>
+        <div class="home-section-head"><h2 id="glassesTitle">Shop glasses</h2><p>Explore the full eyewear collection.</p></div>
+        <div class="grid home-product-grid">${glasses.map(card).join("")}</div>
       </div>
     </section>`;
-  }
-
-  const CAT_COPY = {
-    glass: { title: "Glass", text: "Frames for every face, from fine metal to heavy acetate." },
-    watch: { title: "Wristwatch", text: "Watches for daily wear and for the occasions in between." }
-  };
-  let sortMode = "featured";
-  function sorted(list) {
-    const l = list.slice();
-    if (sortMode === "low") l.sort((a, b) => currentPrice(a) - currentPrice(b));
-    else if (sortMode === "high") l.sort((a, b) => currentPrice(b) - currentPrice(a));
-    else if (sortMode === "name") l.sort((a, b) => a.name.localeCompare(b.name));
-    return l;
-  }
-  function viewCatalogue(cat) {
-    const c = CAT_COPY[cat];
-    const genderFilters = cat === "watch" ? `<div class="gender-filters" role="group" aria-label="Filter watches by gender">
-      <button type="button" data-gender-filter="all" aria-pressed="true">All</button>
-      <button type="button" data-gender-filter="male" aria-pressed="false">Male</button>
-      <button type="button" data-gender-filter="female" aria-pressed="false">Female</button>
-      <button type="button" data-gender-filter="couples" aria-pressed="false">Couples</button>
-    </div>` : "";
-    return `
-    <div class="page-head"><div class="wrap">
-      <div class="page-head-main"><div><h1>${c.title}</h1><p>${c.text}</p></div>${genderFilters}</div>
-      <div class="sort"><label for="sortSel">Sort by</label>
-        <select id="sortSel">
-          <option value="featured">Featured</option><option value="low">Price, low to high</option>
-          <option value="high">Price, high to low</option><option value="name">Name</option>
-        </select></div>
-    </div></div>
-    <div class="wrap"><p class="notice">${esc(CONFIG.sampleNotice)}</p>
-      <div class="grid" id="catGrid" data-cat="${cat}">${sorted(PRODUCTS.filter((p) => p.category === cat)).map(card).join("")}</div></div>`;
   }
 
   function productGallery(p) {
@@ -334,15 +299,15 @@
       <p>${hits.length} result${hits.length === 1 ? "" : "s"} for “${esc(q)}”</p></div></div></div>
       <div class="wrap">${hits.length ? `<div class="grid">${hits.map(card).join("")}</div>` :
       `<div class="empty"><h2>No matches</h2><p>Check the spelling, or browse a category instead.</p>
-        <a class="btn" href="#/glass">Shop glass</a> <a class="btn btn-ghost" href="#/watches">Shop wristwatches</a></div>`}</div>`;
+        <a class="btn" href="#/home/glasses">Shop glass</a> <a class="btn btn-ghost" href="#/home/watches">Shop wristwatches</a></div>`}</div>`;
   }
 
   function viewAbout() {
     return `<div class="wrap prose-page"><div class="about-grid">
       <div><h1>About Wisper Collections</h1>
         <div class="about-cats">
-          <a href="#/glass"><h3>Glass</h3><p>Eyewear frames</p></a>
-          <a href="#/watches"><h3>Wristwatch</h3><p>Watches for every day</p></a>
+          <a href="#/home/glasses"><h3>Glass</h3><p>Eyewear frames</p></a>
+          <a href="#/home/watches"><h3>Wristwatch</h3><p>Watches for every day</p></a>
         </div></div>
       <div class="about-body">
         <p>Wisper Collections brings together eyewear and wristwatches selected for personal style and everyday wear. Explore frames in a range of shapes and finishes, alongside watches chosen to make a statement or complement your daily look.</p>
@@ -380,7 +345,7 @@
 
   function viewCheckout() {
     if (!cart.length) return `<div class="wrap"><div class="empty"><h2>Your bag is empty</h2><p>Add something to your bag before checking out.</p>
-      <a class="btn" href="#/glass">Shop glass</a> <a class="btn btn-ghost" href="#/watches">Shop wristwatches</a></div></div>`;
+      <a class="btn" href="#/home/glasses">Shop glass</a> <a class="btn btn-ghost" href="#/home/watches">Shop wristwatches</a></div></div>`;
     return `<div class="wrap prose-page"><div class="checkout">
       <div><h1>Checkout</h1>
         <form class="stack" id="checkoutForm">
@@ -416,7 +381,7 @@
   let recommendationPopup;
   let recommendationReturnFocus;
   let recommendationTimer;
-  const RECOMMENDATION_INTERVAL = 3 * 60 * 1000;
+  const RECOMMENDATION_INTERVAL = 5 * 60 * 1000;
   const RECOMMENDATION_LAST_SHOWN_KEY = "wisper_for_you_last_shown_at";
 
   function rememberRecommendationTime() {
@@ -499,13 +464,13 @@
     const hash = location.hash || "#/";
     const parts = hash.replace(/^#\/?/, "").split("/");
     const name = parts[0] || "home", arg = decodeURIComponent(parts.slice(1).join("/"));
-    let html, title = CONFIG.brand, active = name;
+    let html, title = CONFIG.brand, active = name, homeSection = "";
 
     switch (name) {
-      case "home": html = viewHome(); break;
-      case "glass": html = viewCatalogue("glass"); title = "Glass | " + CONFIG.brand; break;
-      case "watches": html = viewCatalogue("watch"); title = "Wristwatch | " + CONFIG.brand; break;
-      case "product": { const p = byId(arg); html = viewProduct(arg); if (p) { title = p.name + " | " + CONFIG.brand; active = p.category === "glass" ? "glass" : "watches"; } break; }
+      case "home": html = viewHome(); homeSection = arg; break;
+      case "glass": html = viewHome(); active = "home"; homeSection = "glasses"; break;
+      case "watches": html = viewHome(); active = "home"; homeSection = "watches"; break;
+      case "product": { const p = byId(arg); html = viewProduct(arg); if (p) { title = p.name + " | " + CONFIG.brand; active = "home"; } break; }
       case "search": html = viewSearch(arg); title = "Search | " + CONFIG.brand; active = ""; break;
       case "about": html = viewAbout(); title = "About | " + CONFIG.brand; break;
       case "contact": html = viewContact(); title = "Contact | " + CONFIG.brand; break;
@@ -519,6 +484,13 @@
     closeMenu(); closeCart();
     window.scrollTo(0, 0);
     bindView(name, arg);
+    if (homeSection === "glasses" || homeSection === "watches") {
+      requestAnimationFrame(() => {
+        document.getElementById(homeSection).scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+        });
+      });
+    }
   }
 
   function bindGiftRevealStages(root) {
@@ -588,29 +560,18 @@
 
   function bindView(name, arg) {
     bindGiftRevealStages(main);
-    if (name === "glass" || name === "watches") {
-      const sel = $("#sortSel"); sel.value = sortMode;
-      const grid = $("#catGrid");
-      let genderMode = "all";
-      const renderGrid = () => {
-        const products = PRODUCTS.filter((p) => p.category === grid.dataset.cat &&
-          (name !== "watches" || genderMode === "all" || p.gender === genderMode));
-        grid.innerHTML = products.length
-          ? sorted(products).map(card).join("")
-          : `<div class="empty"><p>No watches in this group yet.</p></div>`;
-        bindGiftRevealStages(grid);
-      };
-      sel.addEventListener("change", () => {
-        sortMode = sel.value;
-        renderGrid();
-      });
-      $$("[data-gender-filter]").forEach((button) => {
+    const watchGrid = $("#watchGrid");
+    if (watchGrid) {
+      $$("[data-home-gender]").forEach((button) => {
         button.addEventListener("click", () => {
-          genderMode = button.dataset.genderFilter;
-          $$("[data-gender-filter]").forEach((filter) => {
+          const gender = button.dataset.homeGender;
+          $$("[data-home-gender]").forEach((filter) => {
             filter.setAttribute("aria-pressed", String(filter === button));
           });
-          renderGrid();
+          const watches = PRODUCTS.filter((p) => p.category === "watch" &&
+            (gender === "all" || (p.gender || "all") === gender));
+          watchGrid.innerHTML = watches.map(card).join("");
+          bindGiftRevealStages(watchGrid);
         });
       });
     }
@@ -660,6 +621,14 @@
   /* ---------- global events ---------- */
   document.addEventListener("click", (e) => {
     const t = e.target;
+    const homeSectionLink = t.closest('a[href="#/home/glasses"], a[href="#/home/watches"]');
+    if (homeSectionLink && location.hash === homeSectionLink.hash) {
+      e.preventDefault();
+      document.getElementById(homeSectionLink.hash.endsWith("glasses") ? "glasses" : "watches").scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+      });
+      return;
+    }
     if (t.closest("[data-recommendation-link]")) closeRecommendationPopup();
     const add = t.closest("[data-add]");
     if (add) { addToCart(add.dataset.add, 1); openCart(); return; }
