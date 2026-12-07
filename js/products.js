@@ -12,7 +12,7 @@ const CONFIG = {
   // Contact form opens the visitor's email app addressed to this address.
   email: "wispersglowskincare@gmail.com",
   // International format; used for the contact phone link and WhatsApp checkout.
-  phone: "+234 903 206 3444",
+  phone: "+234 810 950 7409",
   address: "Lagos, Nigeria",
   hours: "24/7",
   sampleNotice: "Prices and product details are sample content."
