@@ -163,7 +163,7 @@ const WATCH_PRODUCTS = [
     short: "His-and-hers polished gold-tone link watches with crystal-ring dials and 6 o'clock date windows.",
     description: "Designed as a matching two-piece his-and-hers set, these high-shine gold-tone quartz wristwatches pair multi-link bracelets with a champagne-gold dial on the larger case and a crisp silver dial on the smaller case, both framed by concentric pavé crystal rings and 6 o'clock date displays.",
     image: "public/images/products/watches/watch-09.jpg",
-    gift: false,
+    gift: true,
     giftImage: "public/images/gift/watch-gift/watch-09.jpg"
   },
 
@@ -194,7 +194,7 @@ const WATCH_PRODUCTS = [
     short: "Men's polished gold-tone link watch with a champagne-gold dial, crystal rings, and date window.",
     description: "Crafted in a bold men's silhouette with a high-shine gold-tone multi-link bracelet, this quartz wristwatch pairs a brushed champagne-gold dial with concentric pavé crystal rings, faceted gold-tone markers, and a 6 o'clock date display.",
     image: "public/images/products/watches/watch-16.jpg",
-    gift: false,
+    gift: true,
     giftImage: "public/images/gift/watch-gift/watch-16.jpg"
   },
 
@@ -211,7 +211,7 @@ const WATCH_PRODUCTS = [
     short: "Polished gold-tone link watch with a silver sunray dial, crystal rings, and date window.",
     description: "Finished in high-shine gold tone with a multi-link bracelet, this quartz wristwatch showcases a silver sunray dial framed by concentric pavé crystal rings, faceted gold-tone markers, and a 6 o'clock date display.",
     image: "public/images/products/watches/watch-03.jpg",
-    gift: false,
+    gift: true,
     giftImage: "public/images/gift/watch-gift/watch-03.jpg"
   },
 
@@ -224,8 +224,9 @@ const WATCH_PRODUCTS = [
     beforePrice: 78750,
     short: "Women's two-tone silver and gold-tone link watch with a sunray dial and crystal ring.",
     description: "Crafted in a refined women's silhouette with a two-tone silver and gold-tone link bracelet and gold-tone bezel, this quartz wristwatch features a brushed silver sunray dial encircled by a pavé crystal ring, gold-tone hands, and a 6 o'clock date display.",
+    giftImage: "public/images/gift/watch-gift/watch-18.jpg",
     image: "public/images/products/watches/watch-18.jpg",
-    gift: false
+    gift: true
   },
 
 
@@ -240,7 +241,7 @@ const WATCH_PRODUCTS = [
     short: "Men's two-tone silver and gold-tone link watch with a sunray dial and crystal ring.",
     description: "Crafted in a bold men's silhouette with a two-tone silver and gold-tone link bracelet and faceted gold-tone bezel, this quartz wristwatch features a brushed silver sunray dial encircled by a pavé crystal ring, gold-tone hands, and a 6 o'clock date display.",
     image: "public/images/products/watches/watch-17.jpg",
-    gift: false,
+    gift: true,
     giftImage: "public/images/gift/watch-gift/watch-17.jpg"
   },
 
@@ -254,7 +255,7 @@ const WATCH_PRODUCTS = [
     short: "His-and-hers two-tone silver and gold-tone link watches with sunray dials and crystal rings.",
     description: "Designed as a matching two-piece his-and-hers set, these quartz wristwatches feature faceted gold-tone bezels, two-tone silver and gold link bracelets, brushed silver sunray dials encircled by a pavé crystal ring, and a 6 o'clock date display.",
     image: "public/images/products/watches/watch-12.jpg",
-    gift: false,
+    gift: true,
     giftImage: "public/images/gift/watch-gift/watch-12.jpg"
   },
 
